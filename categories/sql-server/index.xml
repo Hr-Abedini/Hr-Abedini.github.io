@@ -6,8 +6,15 @@
     <description>Recent content in SQL Server on حمیدرضا عابدینی</description>
     <generator>Hugo -- 0.168.0</generator>
     <language>fa-IR</language>
-    <lastBuildDate>Fri, 28 Aug 2026 10:37:15 +0330</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 07:57:46 +0330</lastBuildDate>
     <atom:link href="https://hr-abedini.github.io/categories/sql-server/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>اتصال SQL Server به Oracle با ODBC</title>
+      <link>https://hr-abedini.github.io/posts/db/%D8%A7%D8%AA%D8%B5%D8%A7%D9%84-sql-server-%D8%A8%D9%87-oracle-%D8%A8%D8%A7-odbc/</link>
+      <pubDate>Mon, 14 Dec 2026 07:57:46 +0330</pubDate>
+      <guid>https://hr-abedini.github.io/posts/db/%D8%A7%D8%AA%D8%B5%D8%A7%D9%84-sql-server-%D8%A8%D9%87-oracle-%D8%A8%D8%A7-odbc/</guid>
+      <description>اتصال SQL Server به Oracle  با استفاده از ODBC و Linked Server برای ویندوز</description>
+    </item>
     <item>
       <title>تبدیل عدد به حروف فارسی در SQL Server</title>
       <link>https://hr-abedini.github.io/posts/sqlserver/%D8%AA%D8%A8%D8%AF%DB%8C%D9%84-%D8%B9%D8%AF%D8%AF-%D8%A8%D9%87-%D8%AD%D8%B1%D9%88%D9%81-%D8%AF%D8%B1-sql-server/</link>

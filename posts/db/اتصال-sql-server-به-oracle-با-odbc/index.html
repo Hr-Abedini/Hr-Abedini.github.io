@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>اتصال SQL Server به Oracle با ODBC | حمیدرضا عابدینی</title>
+<meta name="keywords" content="Database, SQL Server, Oracle">
+<meta name="description" content="اتصال SQL Server به Oracle  با استفاده از ODBC و Linked Server برای ویندوز">
+<meta name="author" content="حمیدرضا عابدینی">
+<link rel="canonical" href="https://hr-abedini.github.io/posts/db/%D8%A7%D8%AA%D8%B5%D8%A7%D9%84-sql-server-%D8%A8%D9%87-oracle-%D8%A8%D8%A7-odbc/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.0fd7ee620120df9f229463158006c1cc20f9f2a1113b10feb242c9c32c7e104b.css" integrity="sha256-D9fuYgEg358ilGMVgAbBzCD58qEROxD&#43;skLJwyx&#43;EEs=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://hr-abedini.github.io/favicon/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://hr-abedini.github.io/favicon/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://hr-abedini.github.io/favicon/favicon-96x96.png">
+<link rel="apple-touch-icon" href="https://hr-abedini.github.io/favicon/apple-touch-icon.png">
+<link rel="mask-icon" href="https://hr-abedini.github.io/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="fa" href="https://hr-abedini.github.io/posts/db/%D8%A7%D8%AA%D8%B5%D8%A7%D9%84-sql-server-%D8%A8%D9%87-oracle-%D8%A8%D8%A7-odbc/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .list:not(.dark)::-webkit-scrollbar-track {
+                background: 0 0;
+            }
+
+            .list:not(.dark)::-webkit-scrollbar-thumb {
+                border-color: var(--theme);
+            }
+        }
+
+    </style>
+</noscript>
+
+
+
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.1.0/css/all.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+
+
+
+
+
+
+
+
+
+                              
+                                <meta property="og:url" content="https://hr-abedini.github.io/posts/db/%D8%A7%D8%AA%D8%B5%D8%A7%D9%84-sql-server-%D8%A8%D9%87-oracle-%D8%A8%D8%A7-odbc/">
+  <meta property="og:site_name" content="حمیدرضا عابدینی">
+  <meta property="og:title" content="اتصال SQL Server به Oracle با ODBC">
+  <meta property="og:description" content="اتصال SQL Server به Oracle  با استفاده از ODBC و Linked Server برای ویندوز">
+  <meta property="og:locale" content="fa-IR">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="posts">
+    <meta property="article:published_time" content="2026-12-14T07:57:46+03:30">
+    <meta property="article:modified_time" content="2026-12-14T07:57:46+03:30">
+    <meta property="article:tag" content="Database">
+    <meta property="article:tag" content="DB">
+    <meta property="article:tag" content="SQL Server">
+    <meta property="article:tag" content="Oracle">
+    <meta property="og:image" content="https://hr-abedini.github.io/images/sql%20server%20to%20oracle.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://hr-abedini.github.io/images/sql%20server%20to%20oracle.png">
+<meta name="twitter:title" content="اتصال SQL Server به Oracle با ODBC">
+<meta name="twitter:description" content="اتصال SQL Server به Oracle  با استفاده از ODBC و Linked Server برای ویندوز">
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "پست‌ها",
+      "item": "https://hr-abedini.github.io/posts/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "اتصال SQL Server به Oracle با ODBC",
+      "item": "https://hr-abedini.github.io/posts/db/%D8%A7%D8%AA%D8%B5%D8%A7%D9%84-sql-server-%D8%A8%D9%87-oracle-%D8%A8%D8%A7-odbc/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "اتصال SQL Server به Oracle با ODBC",
+  "name": "اتصال SQL Server به Oracle با ODBC",
+  "description": "اتصال SQL Server به Oracle  با استفاده از ODBC و Linked Server برای ویندوز",
+  "keywords": [
+    "Database", "SQL Server", "Oracle"
+  ],
+  "articleBody": "مساله در شرکت سیستمی داشتیم که اطلاعات آن در دیتابیس SQL Server ذخیره می‌شد. مشتریان خارج از شرکت از طریق یک وب‌سرویس مبتنی بر .NET به اطلاعات موردنیاز خود دسترسی داشتند (و هنوز هم دارند).\nبرای وب سرویس، تمام اطلاعات مورد نیاز آن را در یک Schema مجزا و در قالب Viewهای مختلف طراحی کرده بودم تا به‌عنوان یک لایه‌ی دسترسی، امکان مدیریت بهتر تغییرات احتمالی آینده را داشته باشم و وابستگی اجزایی مانند Stored Procedureها، Functionها و خود وب‌سرویس را به جداول اصلی کاهش دهم.\nدر بهمن 1403 سرانجام آن آینده فرا رسید! جهت حفظ یکپارچگی با سایر سیستم‌های جدید، تصمیم گرفته شد این سیستم نیز با استفاده از Oracle APEX و پایگاه داده‌ی Oracle بازطراحی و پیاده‌سازی شود.\nپس از تکمیل پیاده‌سازی و انجام تست‌های اولیه، قرار شد برای مدت کوتاهی ثبت اطلاعات در هر دو سیستم به‌صورت موازی انجام شود تا عملکرد سیستم جدید در شرایط واقعی بررسی شود و پس از تایید خروجی، تنها در سیستم جدید اطلاعات ثبت شود. در نتیجه، بخشی از اطلاعات همچنان در SQL Server قرار داشت و اطلاعات جدید در Oracle ذخیره می‌شد.\nانتقال اطلاعات از SQL Server به ساختار جدید در Oracle به زمان نیاز داشت و در این فاصله، مشتریان همچنان باید از طریق همان وب‌سرویس (با همان آدرس قبلی) به تمام اطلاعات (جدید و قدیم) دسترسی می‌داشتند.\nبا استفاده از ODBC و Linked Server، ارتباط میان SQL Server و Oracle را برقرار کردم. اطلاعات دریافت شده از Oracle را در قالب viewهایی در SQL Server ایجاد کردم. در نهایت این viewها را با viewهای اصلی که مورد استفاده web service بود ترکیب کردم. هرچند این روش باعث شد زمان پاسخ‌گویی وب‌سرویس کمی افزایش پیدا کند، اما علاوه بر حل مساله‌ی دسترسی به اطلاعات قدیمی و جدید، فرصت لازم را برای انتقال کامل اطلاعات و آماده‌سازی متدهای جدید وب‌سرویس که مستقیما به Oracle متصل می‌شدند، فراهم کرد.\nانتخاب درایور ODBC Microsoft - ODBC Driver for Oracle مایکروسافت در مستندات خود با اشاره به محدودیت‌های درایور قدیمی‌اش، استفاده از درایور ODBC ارائه‌شده توسط Oracle را توصیه کرده است. لینک Devart - ODBC Driver for Oracle درایور Devart را نصب و آزمایش کردم و موفق به برقراری اتصال شدم. البته نسخه‌ی مورد استفاده تجاری بود و به تهیه‌ی مجوز نیاز داشت. لینک Oracle Instant Client شرکت Oracle مجموعه‌ای از کتابخانه‌ها و ابزارهای مورد نیاز برای اتصال برنامه‌ها به پایگاه‌داده‌ی خود را تحت عنوان Oracle Instant Client ارائه می‌کند. این مجموعه به‌صورت رایگان در دسترس است و از رابط‌های مختلفی از جمله ODBC پشتیبانی می‌کند. لینک Oracle Client مجموعه‌ای از کتابخانه‌ها و ابزارهای نرم‌افزاری است که روی سیستم میزبان برنامه قرار می‌گیرد و امکان برقراری ارتباط با Oracle Database Server را فراهم می‌کند.\nمسیر ارتباط به این صورت است:\nApplication → Oracle Client → Network → Oracle Database Server\rنوع توضیح Oracle Instant Client مجموعه‌ای سبک و کم‌حجم از کتابخانه‌های ارتباطی اوراکل است که معمولا بدون اجرای نصب‌کننده‌ی گرافیکی و با استخراج فایل‌ها و تنظیم مسیر اجرا قابل استفاده است. ابزارهای تکمیلی مانند SQL*Plus و SQL*Loader نیز در قالب بسته‌های جداگانه برای آن ارائه می‌شوند. ابزارهایی مانند PL/SQL Developer و DBeaver می‌توانند از کتابخانه‌های آن برای اتصال به Oracle Database استفاده کنند. Oracle Database Client (Administrator / Runtime) نسخه‌ی کامل‌تر Oracle Client است که از طریق نصب‌کننده‌ی اوراکل نصب می‌شود. نوع Administrator علاوه بر کتابخانه‌های ارتباطی، ابزارهای مدیریتی و پیکربندی مانند SQL*Plus و Oracle Net Configuration Assistant را نیز ارائه می‌کند. نوع Runtime مجموعه‌ی محدودتری از مؤلفه‌ها را برای اتصال برنامه‌ها فراهم می‌کند. Oracle Instant Client صفحه دانلود وارد صفحه‌ی دانلود می‌شویم و در این صفحه سیستم عامل Windows و معماری 64 بیتی را انتخاب می‌کنیم. 🔔 معماری ۳۲ یا ۶۴ بیتی معماری Oracle Client باید با معماری برنامه‌ای که از آن استفاده می‌کند سازگار باشد. از نسخه‌ی 23ai به بعد، Oracle دیگر نسخه‌ی ۳۲ بیتی Instant Client را منتشر نمی‌کند. بنابراین، اگر برنامه‌ی شما ۳۲ بیتی است، یکی از گزینه‌ها، استفاده از Instant Client 19c (32-bit) است.\nدر صفحه‌ی دانلود، نسخه‌های مختلف Oracle Instant Client از نسل 12c تا نسخه‌های جدیدتر در دسترس هستند. Oracle توصیه می‌کند برای هر نسخه‌ی Oracle Database، از جدیدترین نسخه‌ی پشتیبانی‌شده‌ی Instant Client استفاده شود تا از قابلیت‌های جدید، به‌روزرسانی‌های امنیتی و بهبود عملکرد بهره‌مند شوید.\nماتریس سازگاری شماره‌نسخه‌ی Oracle Client و Oracle Database (Server) لزوما نباید یکسان باشند، اما هنگام انتخاب نسخه باید سازگاری آن‌ها را بررسی کرد. برای نمونه، من از نسخه کلاینت windows.x64-21.12 برای اوراکل 19c و از windows.x64-23.26 برای اوراکل 21c استفاده کردم.\nServer\n———–\n🔻Client 26ai 23ai 21c 19c 18c 12.2 12.1 26ai ✅ ✅ ✅ ✅ ❌ ❌ ❌ 21c ✅ ✅ ✅ ✅ ⚠ ⚠ 💲 19c ✅ ✅ ✅ ✅ ⚠ ⚠ 💲 18c ❌ ⚠ ⚠ ⚠ ⚠ ⚠ ⚠ 12.2 ❌ ⚠ ⚠ ⚠ ⚠ ⚠ ⚠ 12.1 ❌ ⚠ 💲 💲 ⚠ ⚠ 💲 علامت توضیحات ✅ سازگار است و پشتیبانی می‌شود. ⚠ در گذشته پشتیبانی می‌شد، اما دوره‌ی پشتیبانی آن پایان یافته است. 💲 نیاز به قرارداد پشتیبانی دارد. ❌ پشتیبانی نشده است. برای مشاهده این ماتریس می‌توانید به آدرس‌های زیر مراجعه کنید:\nOracle - Doc ID 207303.1 : سند رسمی اوراکل که نیاز است حساب شما، اشتراک پشتیبانی داشته باشد. Oracle Fact eNSYNC solutions 🔔 تغییر نام‌گذاری نسخه‌های اوراکل اوراکل در سال 2018 با انتشار Oracle Database 18c، الگوی نام‌گذاری نسخه‌های خود را تغییر داد و شماره‌ی نسخه را با سال انتشار هماهنگ کرد.\nهمچنین نسخه‌ی 23c را ابتدا برای برخی سرویس‌های ابری (Cloud) و محیط‌های توسعه منتشر کرد، اما در انتشار عمومی (General Availability)، نام این نسخه از 23c به 23ai تغییر کرد تا قابلیت‌های هوش مصنوعی آن برجسته شود.\nبسته‌های مورد نیاز در این صفحه دو فایل زیر را دانلود می‌کنیم. سایر بسته‌ها مانند SQL*Plus ،Tools و … متناسب با نیاز قابل دریافت هستند:\nBasic Package یا Basic Light Package ODBC Package پیش‌نیاز نصب در ویندوز: Microsoft Visual C++ Redistributable طبق توضیحات قسمت Details نیاز است که Microsoft Visual C++ Redistributable نصب شود. در نسخه‌های پایین‌تر این فایل با نام Microsoft Visual Studio [version] Redistributabl نوشته شده است.\nدانلود Microsoft Visual C++ Redistributable 🔔 بخش‌هایی از Oracle Client با زبان‌های C و C++ نوشته شده‌اند. این برنامه‌ها برای اجرا به کتابخانه‌های Runtime نیاز دارند. بسته‌ی Microsoft Visual C++ Redistributable این کتابخانه‌ها را در ویندوز فراهم می‌کند.\n🔔 از Visual Studio 2017 تا 2026، مایکروسافت سازگاری دودویی ( Binary Compatibility ) میان این نسخه‌ها را حفظ کرده است. بنابراین Runtime این نسخه‌ها در خانواده‌ی مشترک Visual C++ v14 قرار می‌گیرد و نسخه‌های جدیدتر Runtime می‌توانند برنامه‌های ساخته‌شده با نسخه‌های قدیمی‌تر را نیز اجرا کنند.\nتفاوت Basic و Basic Light Basic: بسته‌ی کامل‌تر با تمام فایل‌های موردنیاز برای اجرای برنامه‌های OCI، OCCI و JDBC OCI. Basic Light: نسخه‌ی کم‌حجم‌تر با پیام‌های خطای انگلیسی و پشتیبانی از Unicode، ASCII و Western European Character Setها. نصب و پیکربندی برای استفاده از Linked Server و اتصال SQL Server به Oracle، باید Oracle Instant Client روی سروری نصب شود که SQL Server روی آن اجرا می‌شود؛ زیرا SQL Server برای برقراری این ارتباط از درایور ODBC نصب‌شده روی همان سرور استفاده می‌کند.\nunzip فایل‌ها در درایو C یک پوشه به نام Oracle ساخته و داخل آن این دو فایل رو unzip می‌کنیم. به عنوان نمونه برای نسخه 23.26 یک پوشه به نام instantclient_23_26 ایجاد می‌کند. بنابراین اگر هر بسته‌ی دیگری از این نسخه را دریافت و در پوشه oracle آن را unzip کنید در پوشه‌ی instantclient_23_26 ریخته خواهد شد.\nEnvironment Variables در ویندوز وارد محیط Environment Variables می‌شویم و مسیر پوشه‌ی Oracle Instant Client را به متغیر محیطی Path اضافه کنید. در صورتی که چند نسخه از کتابخانه‌های Oracle روی سیستم نصب شده‌اند، مسیر نسخه‌ی موردنظر باید در ابتدای فهرست Path قرار گیرد تا هنگام اجرای برنامه‌ها، کتابخانه‌های همان نسخه انتخاب شوند. پس از اعمال تغییرات، ترمینال‌ها و برنامه‌های در حال اجرا را مجددا راه‌اندازی کنید تا از مقدار جدید Path استفاده کنند.\nنصب ODBC محیط cmd را با حالت Admin اجرا کرده و وارد پوشه instantclient_23_26 می‌شویم. سپس فایل odbc_install.exe را اجرا می‌کنیم.\nتنظیمات ODBC در ویندوز برنامه ODBC Data Source را اجرا می‌کنیم و به زبانه‌ی System DSN می‌رویم. در اینجا یک 1DSN جدید براساس درایور Oracle in instantclient 23_26 تعریف می‌کنیم.\nدر پنجره‌ی Configuration درایور ODBC، پارامترهای زیر تنظیم می‌شوند:\nData Source Name: نامی دلخواه برای شناسایی این اتصال.\nTNS Service Name: برای مشخص‌کردن مقصد اتصال به Oracle Database دو روش وجود دارد:\n1- استفاده از TNS Alias: در این روش، نامی که در فایل tnsnames.ora تعریف شده است، وارد می‌شود. مشخصات سرور، پورت و سرویس پایگاه‌داده در این فایل نگهداری می‌شوند.\n2- استفاده از Easy Connect: در این روش، مشخصات اتصال مستقیم و بدون نیاز به تعریف TNS Alias وارد می‌شوند. من از این روش استفاده کردم که ساختار آن بدین شکل است:\n//Host:Port/Service_Name User ID: نام کاربری اتصال به پایگاه‌داده که وارد کردن آن الزامی نیست. در صورت استفاده، هنگام اجرای گزینه‌ی Test Connection برای احراز هویت استفاده خواهد شد؛ اما در اتصال از طریق Linked Server، اطلاعات ورود بر اساس تنظیمات امنیتی خود Linked Server تعیین می‌شود.\nبرای نمونه در تصویر زیر یک data source به نام lnk_apex، برای اتصال به PDB ای با نام apex پیکربندی شده است.\nبرای نمایش صحیح داده‌های متنی Unicode، در همان پنجره وارد زبانه‌ی Workarounds می‌شویم و گزینه‌ی Force SQL_WCHAR Support را فعال می‌کنیم. در غیر این صورت، ممکن است داده‌های متنی حاوی کاراکترهای Unicode، از جمله حروف فارسی، به‌صورت علامت سوال (?) نمایش داده شوند.\nایجاد Linked Server در SQL Server Management Studio برای مشاهده‌ی لینک‌های ساخته شده یا ساخت آن‌ها از طریق رابط گرافیکی به مسیر زیر می‌رویم:\nServer Name | Server Objects | Linked Servers\rبرای استفاده از رابط گرافیکی بر روی Linked Servers کلیک راست کرده و گزینه‌ی new را انتخاب می‌کنیم. با استفاده از اسکریپت، ابتدا لینک مورد نظر را ایجاد می‌کنیم:\nEXEC master.dbo.sp_addlinkedserver @server = 'Oracle_APEX', @srvproduct = '', @provider = 'MSDASQL', @datasrc = 'lnk_apex'; GO server: نام Linked Server provider: مقدار آن را MSDASQL می‌نویسیم که همان Provider مربوط به Microsoft OLE DB Provider for ODBC Drivers است. datasrc: نام System DSN تعریف شده در ODBC؛ در این مثال lnk_apex است. سپس تنظیمات احراز هویت Linked Server را مشخص می‌کنیم:\nEXEC master.dbo.sp_addlinkedsrvlogin @rmtsrvname = 'Oracle_APEX', @useself = 'False', @locallogin = NULL, @rmtuser = '[my user]', @rmtpassword = '[my password]'; GO rmtsrvname: نام Linked Server که در مرحله‌ی قبل ایجاد کردیم. useself: با مقدار False مشخص می‌کنیم که از اعتبارنامه‌ی حساب کاربر SQL Server استفاده نشود و اتصال با حساب تعریف‌شده در ادامه انجام شود. locallogin: با مقدار NULL این تنظیمات برای تمام کاربران محلی SQL Server اعمال می‌شود. rmtuser: نام کاربری اتصال به Oracle. rmtpassword: رمز عبور حساب Oracle. ⚠️ با این تنظیمات، تمام کاربران SQL Server از یک حساب مشترک برای اتصال به Oracle استفاده می‌کنند و Oracle هویت کاربران SQL Server را از یکدیگر تفکیک نمی‌کند.\nو برای بررسی اتصال، اسکریپت زیر:\nEXEC master.dbo.sp_testlinkedserver @servername = N'Oracle_APEX'; GO خروجی مانند تصاویر زیر خواهد بود:\nLinked Server Properties | General\nLinked Server Properties | Security\n🔔 در صورتی که بخواهیم برای هر Local Server Login حساب کاربری جداگانه‌ای در Remote Server تعریف کنیم، باید از گزینه‌ی Local server login to remote server login mapping استفاده کنیم.\nاستفاده از Linked Server پس از ایجاد Linked Server، می‌توان با استفاده از روش‌هایی مانند OPENQUERY و EXECUTE AT پرس‌وجوها و دستورات SQL را در سرور راه دور اجرا کرد.\nبا استفاده از OPENQUERY:\n-- syntax: OPENQUERY ( linked_server ,'query' ) SELECT * FROM OPENQUERY(Oracle_APEX, 'SELECT sysdate from dual'); برای استفاده از exec at باید گزینه‌ی RPC OUT در تنظیمات Linked Server قسمت Server Options فعال باشد.\nLinked Server Properties | Server Options\nیا با استفاده از اسکریپت:\nEXEC master.dbo.sp_serveroption @server = 'Oracle_APEX', @optname = 'rpc out', @optvalue = 'true'; نمونه‌ی اجرای پرس‌وجو با EXECUTE AT:\n-- syntax: execute/exec ('statement') AT [linkedserver]; EXECUTE ('SELECT sysdate from dual') at [Oracle_APEX]; در نهایت، ارتباط SQL Server با Oracle از طریق ODBC و Linked Server به شکل زیر برقرار می‌شود: Data Source Name ↩︎\n",
+  "wordCount" : "1959",
+  "inLanguage": "fa",
+  "image":"https://hr-abedini.github.io/images/sql%20server%20to%20oracle.png","datePublished": "2026-12-14T07:57:46+03:30",
+  "dateModified": "2026-12-14T07:57:46+03:30",
+  "author":{
+    "@type": "Person",
+    "name": "حمیدرضا عابدینی"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://hr-abedini.github.io/posts/db/%D8%A7%D8%AA%D8%B5%D8%A7%D9%84-sql-server-%D8%A8%D9%87-oracle-%D8%A8%D8%A7-odbc/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "حمیدرضا عابدینی",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://hr-abedini.github.io/favicon/favicon.ico"
+    }
+  }
+}
+</script>
+</head>
+
+<body class="" id="top">
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.body.classList.add('dark');
+    } else if (localStorage.getItem("pref-theme") === "light") {
+        document.body.classList.remove('dark')
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.body.classList.add('dark');
+    }
+
+</script>
+
+<header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="https://hr-abedini.github.io/" accesskey="h" title="حمیدرضا عابدینی (Alt + H)">حمیدرضا عابدینی</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu">
+            <li>
+                <a href="https://hr-abedini.github.io/" title="خانه">
+                    <span>خانه</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://hr-abedini.github.io/categories/" title="دسته‌بندی‌ها">
+                    <span>دسته‌بندی‌ها</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://hr-abedini.github.io/search/" title="جستجو (Alt &#43; /)" accesskey=/>
+                    <span>جستجو</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://hr-abedini.github.io/archives/" title="بایگانی">
+                    <span>بایگانی</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://hr-abedini.github.io/about/" title="درباره‌ی من">
+                    <span>درباره‌ی من</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main">
+
+<article class="post-single">
+  <header class="post-header">
+    <div class="breadcrumbs"><a href="https://hr-abedini.github.io/">خانه</a>&nbsp;»&nbsp;<a href="https://hr-abedini.github.io/posts/">پست‌ها</a></div>
+    <h1 class="post-title entry-hint-parent">
+      اتصال SQL Server به Oracle با ODBC
+    </h1>
+    <div class="post-description">
+      اتصال SQL Server به Oracle  با استفاده از ODBC و Linked Server برای ویندوز
+    </div>
+    
+    <div class="post-meta">
+
+      <hr style=" border: none; border-top: 1px dotted ;">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="my-footer">📅 <span class='post-date' title='2026-12-14 07:57:46 +0330 +0330'>دسامبر 14, 2026</span>&nbsp;·&nbsp;<span class="reading-time"> 📖 10 دقیقه</span>&nbsp;·&nbsp;<span class="word-count"> 📊 1959 واژه</span>&nbsp;·&nbsp;حمیدرضا عابدینی</div>
+
+
+
+<hr style=" border: none; border-top: 1px dotted ;">
+
+<div class="post-tags">
+  
+  <a class="cat" href="/categories/database"><i class="fa-solid fa-layer-group"></i> Database</a>
+  <a class="cat" href="/categories/sql-server"><i class="fa-solid fa-layer-group"></i> SQL Server</a>
+  <a class="cat" href="/categories/oracle"><i class="fa-solid fa-layer-group"></i> Oracle</a>
+  
+  
+</div>
+
+
+
+
+
+
+
+
+
+
+</div>
+  </header> 
+<figure class="entry-cover">
+            <img loading="eager"
+                srcset='https://hr-abedini.github.io/posts/db/%D8%A7%D8%AA%D8%B5%D8%A7%D9%84-sql-server-%D8%A8%D9%87-oracle-%D8%A8%D8%A7-odbc/images/sql%20server%20to%20oracle_hu_94e863be7fc36864.png 360w,https://hr-abedini.github.io/posts/db/%D8%A7%D8%AA%D8%B5%D8%A7%D9%84-sql-server-%D8%A8%D9%87-oracle-%D8%A8%D8%A7-odbc/images/sql%20server%20to%20oracle_hu_df41651a750862c5.png 480w,https://hr-abedini.github.io/posts/db/%D8%A7%D8%AA%D8%B5%D8%A7%D9%84-sql-server-%D8%A8%D9%87-oracle-%D8%A8%D8%A7-odbc/images/sql%20server%20to%20oracle_hu_5a360d60c06da7d7.png 720w,https://hr-abedini.github.io/posts/db/%D8%A7%D8%AA%D8%B5%D8%A7%D9%84-sql-server-%D8%A8%D9%87-oracle-%D8%A8%D8%A7-odbc/images/sql%20server%20to%20oracle_hu_6f1f37c797326330.png 1080w,https://hr-abedini.github.io/posts/db/%D8%A7%D8%AA%D8%B5%D8%A7%D9%84-sql-server-%D8%A8%D9%87-oracle-%D8%A8%D8%A7-odbc/images/sql%20server%20to%20oracle_hu_76b119a6026852ac.png 1500w,https://hr-abedini.github.io/posts/db/%D8%A7%D8%AA%D8%B5%D8%A7%D9%84-sql-server-%D8%A8%D9%87-oracle-%D8%A8%D8%A7-odbc/images/sql%20server%20to%20oracle.png 1536w'
+                src="https://hr-abedini.github.io/posts/db/%D8%A7%D8%AA%D8%B5%D8%A7%D9%84-sql-server-%D8%A8%D9%87-oracle-%D8%A8%D8%A7-odbc/images/sql%20server%20to%20oracle.png"
+                sizes="(min-width: 768px) 720px, 100vw"
+                width="1536" height="553"
+                alt="">
+        
+</figure><div class="toc">
+    <details  open>
+        <summary accesskey="c" title="(Alt + C)">
+            <span class="details">فهرست مطالب</span>
+        </summary>
+
+        <div class="inner"><ul>
+                <li>
+                    <a href="#%d9%85%d8%b3%d8%a7%d9%84%d9%87" aria-label="مساله">مساله</a></li>
+                <li>
+                    <a href="#%d8%a7%d9%86%d8%aa%d8%ae%d8%a7%d8%a8-%d8%af%d8%b1%d8%a7%db%8c%d9%88%d8%b1-odbc" aria-label="انتخاب درایور ODBC">انتخاب درایور ODBC</a></li>
+                <li>
+                    <a href="#oracle-client" aria-label="Oracle Client">Oracle Client</a></li>
+                <li>
+                    <a href="#oracle-instant-client" aria-label="Oracle Instant Client">Oracle Instant Client</a><ul>
+                        
+                <li>
+                    <a href="#%d8%b5%d9%81%d8%ad%d9%87-%d8%af%d8%a7%d9%86%d9%84%d9%88%d8%af" aria-label="صفحه دانلود">صفحه دانلود</a></li>
+                <li>
+                    <a href="#%d9%85%d8%a7%d8%aa%d8%b1%db%8c%d8%b3-%d8%b3%d8%a7%d8%b2%da%af%d8%a7%d8%b1%db%8c" aria-label="ماتریس سازگاری">ماتریس سازگاری</a></li>
+                <li>
+                    <a href="#%d8%a8%d8%b3%d8%aa%d9%87%d9%87%d8%a7%db%8c-%d9%85%d9%88%d8%b1%d8%af-%d9%86%db%8c%d8%a7%d8%b2" aria-label="بسته‌های مورد نیاز">بسته‌های مورد نیاز</a></li></ul>
+                </li>
+                <li>
+                    <a href="#%d9%86%d8%b5%d8%a8-%d9%88-%d9%be%db%8c%da%a9%d8%b1%d8%a8%d9%86%d8%af%db%8c" aria-label="نصب و پیکربندی">نصب و پیکربندی</a></li>
+                <li>
+                    <a href="#%d8%aa%d9%86%d8%b8%db%8c%d9%85%d8%a7%d8%aa-odbc-%d8%af%d8%b1-%d9%88%db%8c%d9%86%d8%af%d9%88%d8%b2" aria-label="تنظیمات ODBC در ویندوز">تنظیمات ODBC در ویندوز</a></li>
+                <li>
+                    <a href="#%d8%a7%db%8c%d8%ac%d8%a7%d8%af-linked-server" aria-label="ایجاد Linked Server">ایجاد Linked Server</a></li>
+                <li>
+                    <a href="#%d8%a7%d8%b3%d8%aa%d9%81%d8%a7%d8%af%d9%87-%d8%a7%d8%b2-linked-server" aria-label="استفاده از Linked Server">استفاده از Linked Server</a>
+                </li>
+            </ul>
+        </div>
+    </details>
+</div>
+
+  <div class="post-content"><h2 id="مساله">مساله<a hidden class="anchor" aria-hidden="true" href="#مساله">#</a></h2>
+<p>در شرکت سیستمی داشتیم که اطلاعات آن در دیتابیس SQL Server ذخیره می‌شد. مشتریان خارج از شرکت از طریق یک وب‌سرویس مبتنی بر .NET به اطلاعات موردنیاز خود دسترسی داشتند (و هنوز هم دارند).</p>
+<p>برای وب سرویس، تمام اطلاعات مورد نیاز آن را  در یک Schema مجزا و در قالب Viewهای مختلف طراحی کرده بودم تا به‌عنوان یک <strong>لایه‌ی دسترسی</strong>،
+امکان مدیریت بهتر تغییرات احتمالی آینده را داشته باشم و وابستگی اجزایی مانند Stored Procedureها، Functionها و خود وب‌سرویس را به جداول اصلی کاهش دهم.</p>
+<p>در بهمن 1403 سرانجام آن آینده فرا رسید!
+جهت حفظ یکپارچگی با سایر سیستم‌های جدید،
+تصمیم گرفته شد این سیستم نیز با استفاده از Oracle APEX و پایگاه داده‌ی Oracle بازطراحی و پیاده‌سازی شود.</p>
+<p>پس از تکمیل پیاده‌سازی و انجام تست‌های اولیه، قرار شد برای مدت کوتاهی ثبت اطلاعات در هر دو سیستم به‌صورت موازی انجام شود
+تا عملکرد سیستم جدید در شرایط واقعی بررسی شود و پس از تایید خروجی، تنها در سیستم جدید اطلاعات ثبت شود.
+در نتیجه، بخشی از اطلاعات همچنان در SQL Server قرار داشت و اطلاعات جدید در Oracle ذخیره می‌شد.</p>
+<p>انتقال اطلاعات از SQL Server به ساختار جدید در Oracle به زمان نیاز داشت و در این فاصله، مشتریان همچنان باید از طریق همان وب‌سرویس (با همان آدرس قبلی) به تمام اطلاعات (جدید و قدیم) دسترسی می‌داشتند.</p>
+<ul>
+<li>با استفاده از <strong>ODBC</strong> و <strong>Linked Server</strong>، ارتباط میان SQL Server و Oracle را برقرار کردم.</li>
+<li>اطلاعات دریافت شده از Oracle  را در قالب viewهایی در SQL Server  ایجاد کردم.</li>
+<li>در نهایت این viewها را با viewهای اصلی که مورد استفاده  web service بود ترکیب کردم.</li>
+</ul>
+<p>هرچند این روش باعث شد زمان پاسخ‌گویی وب‌سرویس کمی افزایش پیدا کند،
+اما علاوه بر حل مساله‌ی دسترسی به اطلاعات قدیمی و جدید، فرصت لازم را برای انتقال کامل اطلاعات و آماده‌سازی متدهای جدید وب‌سرویس که مستقیما به Oracle متصل می‌شدند، فراهم کرد.</p>
+<p><img loading="lazy" src="/posts/db/%D8%A7%D8%AA%D8%B5%D8%A7%D9%84-sql-server-%D8%A8%D9%87-oracle-%D8%A8%D8%A7-odbc/images/sqlserver_oracle_migration.svg"></p>
+<hr>
+<h2 id="انتخاب-درایور-odbc">انتخاب درایور ODBC<a hidden class="anchor" aria-hidden="true" href="#انتخاب-درایور-odbc">#</a></h2>
+<ol>
+<li>
+<p><strong>Microsoft - ODBC Driver for Oracle</strong> <br>
+مایکروسافت در مستندات خود با اشاره به محدودیت‌های درایور قدیمی‌اش، استفاده از درایور ODBC ارائه‌شده توسط Oracle را توصیه کرده است.
+<a href="https://learn.microsoft.com/en-us/sql/odbc/microsoft/odbc-driver-for-oracle" 
+target="_blank" rel="noopener"> <i class="fa-solid fa-external-link fa-xs" style="color:rgb(37, 153, 182)"></i> لینک</a>
+
+
+</p>
+</li>
+<li>
+<p><strong>Devart - ODBC Driver for Oracle</strong>  <br>
+درایور Devart را نصب و آزمایش کردم و موفق به برقراری اتصال شدم. البته نسخه‌ی مورد استفاده تجاری بود و به تهیه‌ی مجوز نیاز داشت.
+<a href="https://www.devart.com/odbc/oracle/" 
+target="_blank" rel="noopener"> <i class="fa-solid fa-external-link fa-xs" style="color:rgb(37, 153, 182)"></i> لینک</a>
+
+
+</p>
+</li>
+<li>
+<p><strong>Oracle Instant Client</strong>  <br>
+شرکت Oracle مجموعه‌ای از کتابخانه‌ها و ابزارهای مورد نیاز برای اتصال برنامه‌ها به پایگاه‌داده‌ی خود را تحت عنوان <strong>Oracle Instant Client</strong> ارائه می‌کند. این مجموعه به‌صورت رایگان در دسترس است و از رابط‌های مختلفی از جمله ODBC پشتیبانی می‌کند.
+<a href="https://www.oracle.com/database/technologies/instant-client.html" 
+target="_blank" rel="noopener"> <i class="fa-solid fa-external-link fa-xs" style="color:rgb(37, 153, 182)"></i> لینک</a>
+
+
+</p>
+</li>
+</ol>
+<h2 id="oracle-client">Oracle Client<a hidden class="anchor" aria-hidden="true" href="#oracle-client">#</a></h2>
+<p>مجموعه‌ای از کتابخانه‌ها و ابزارهای نرم‌افزاری است که روی سیستم میزبان برنامه قرار می‌گیرد و امکان برقراری ارتباط با Oracle Database Server را فراهم می‌کند.</p>
+<p>مسیر ارتباط به این صورت است:</p>
+
+
+
+
+
+
+<div dir="ltr">
+  
+    Application → Oracle Client → Network → Oracle Database Server
+  
+</div>
+
+<br>
+<table>
+	<thead>
+			<tr>
+					<th>نوع</th>
+					<th>توضیح</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td><strong>Oracle Instant Client</strong></td>
+					<td>مجموعه‌ای سبک و کم‌حجم از کتابخانه‌های ارتباطی اوراکل است که معمولا بدون اجرای نصب‌کننده‌ی گرافیکی و با استخراج فایل‌ها و تنظیم مسیر اجرا قابل استفاده است. ابزارهای تکمیلی مانند <code>SQL*Plus</code> و <code>SQL*Loader</code> نیز در قالب بسته‌های جداگانه برای آن ارائه می‌شوند. ابزارهایی مانند <code>PL/SQL Developer</code> و <code>DBeaver</code> می‌توانند از کتابخانه‌های آن برای اتصال به Oracle Database استفاده کنند.</td>
+			</tr>
+			<tr>
+					<td><strong>Oracle Database Client (Administrator / Runtime)</strong></td>
+					<td>نسخه‌ی کامل‌تر Oracle Client است که از طریق نصب‌کننده‌ی اوراکل نصب می‌شود. نوع Administrator علاوه بر کتابخانه‌های ارتباطی، ابزارهای مدیریتی و پیکربندی مانند <code>SQL*Plus</code> و <code>Oracle Net Configuration Assistant</code> را نیز ارائه می‌کند. نوع Runtime مجموعه‌ی محدودتری از مؤلفه‌ها را برای اتصال برنامه‌ها فراهم می‌کند.</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="oracle-instant-client">Oracle Instant Client<a hidden class="anchor" aria-hidden="true" href="#oracle-instant-client">#</a></h2>
+<h3 id="صفحه-دانلود">صفحه دانلود<a hidden class="anchor" aria-hidden="true" href="#صفحه-دانلود">#</a></h3>
+<p>وارد <a href="https://www.oracle.com/database/technologies/instant-client/downloads.html" 
+target="_blank" rel="noopener"> <i class="fa-solid fa-external-link fa-xs" style="color:rgb(37, 153, 182)"></i> صفحه‌ی دانلود</a>
+
+
+ می‌شویم و
+در این صفحه سیستم عامل Windows و معماری <a href="https://www.oracle.com/database/technologies/instant-client/winx64-64-downloads.html" 
+target="_blank" rel="noopener"> <i class="fa-solid fa-external-link fa-xs" style="color:rgb(37, 153, 182)"></i> 64 بیتی</a>
+
+
+ را انتخاب می‌کنیم.
+<img loading="lazy" src="/posts/db/%D8%A7%D8%AA%D8%B5%D8%A7%D9%84-sql-server-%D8%A8%D9%87-oracle-%D8%A8%D8%A7-odbc/images/instant%20client%20for%20microsoft%20windows%2064.png#center"></p>
+ 
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+<blockquote class="alert alert-note">
+
+   
+    <p class="alert-heading"> 
+      🔔
+      معماری ۳۲ یا ۶۴ بیتی
+    </p>
+    
+    <p>معماری Oracle Client باید با معماری برنامه‌ای که از آن استفاده می‌کند سازگار باشد.
+از نسخه‌ی 23ai به بعد، Oracle دیگر نسخه‌ی ۳۲ بیتی Instant Client را منتشر نمی‌کند. بنابراین، اگر برنامه‌ی شما ۳۲ بیتی است،
+یکی از گزینه‌ها، استفاده از Instant Client 19c (32-bit) است.</p>
+  
+
+</blockquote>
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+<p>در صفحه‌ی دانلود، نسخه‌های مختلف Oracle Instant Client از نسل 12c تا نسخه‌های جدیدتر در دسترس هستند.
+Oracle توصیه می‌کند برای هر نسخه‌ی Oracle Database، از جدیدترین نسخه‌ی پشتیبانی‌شده‌ی Instant Client استفاده شود تا از قابلیت‌های جدید، به‌روزرسانی‌های امنیتی و بهبود عملکرد بهره‌مند شوید.</p>
+<h3 id="ماتریس-سازگاری">ماتریس سازگاری<a hidden class="anchor" aria-hidden="true" href="#ماتریس-سازگاری">#</a></h3>
+<p>شماره‌نسخه‌ی Oracle Client و Oracle Database (Server) لزوما نباید یکسان باشند،
+اما هنگام انتخاب نسخه باید سازگاری آن‌ها را بررسی کرد.
+برای نمونه، من از نسخه کلاینت <code>windows.x64-21.12</code> برای اوراکل 19c
+و از <code>windows.x64-23.26</code> برای اوراکل 21c استفاده کردم.</p>
+<table>
+	<thead>
+			<tr>
+					<th style="text-align: center">Server<br>&mdash;&mdash;&mdash;&ndash;<br>🔻Client</th>
+					<th style="text-align: center">26ai</th>
+					<th style="text-align: center">23ai</th>
+					<th style="text-align: center">21c</th>
+					<th style="text-align: center">19c</th>
+					<th style="text-align: center">18c</th>
+					<th style="text-align: center">12.2</th>
+					<th style="text-align: center">12.1</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td style="text-align: center"><strong>26ai</strong></td>
+					<td style="text-align: center">✅</td>
+					<td style="text-align: center">✅</td>
+					<td style="text-align: center">✅</td>
+					<td style="text-align: center">✅</td>
+					<td style="text-align: center">❌</td>
+					<td style="text-align: center">❌</td>
+					<td style="text-align: center">❌</td>
+			</tr>
+			<tr>
+					<td style="text-align: center"><strong>21c</strong></td>
+					<td style="text-align: center">✅</td>
+					<td style="text-align: center">✅</td>
+					<td style="text-align: center">✅</td>
+					<td style="text-align: center">✅</td>
+					<td style="text-align: center">⚠</td>
+					<td style="text-align: center">⚠</td>
+					<td style="text-align: center">💲</td>
+			</tr>
+			<tr>
+					<td style="text-align: center"><strong>19c</strong></td>
+					<td style="text-align: center">✅</td>
+					<td style="text-align: center">✅</td>
+					<td style="text-align: center">✅</td>
+					<td style="text-align: center">✅</td>
+					<td style="text-align: center">⚠</td>
+					<td style="text-align: center">⚠</td>
+					<td style="text-align: center">💲</td>
+			</tr>
+			<tr>
+					<td style="text-align: center"><strong>18c</strong></td>
+					<td style="text-align: center">❌</td>
+					<td style="text-align: center">⚠</td>
+					<td style="text-align: center">⚠</td>
+					<td style="text-align: center">⚠</td>
+					<td style="text-align: center">⚠</td>
+					<td style="text-align: center">⚠</td>
+					<td style="text-align: center">⚠</td>
+			</tr>
+			<tr>
+					<td style="text-align: center"><strong>12.2</strong></td>
+					<td style="text-align: center">❌</td>
+					<td style="text-align: center">⚠</td>
+					<td style="text-align: center">⚠</td>
+					<td style="text-align: center">⚠</td>
+					<td style="text-align: center">⚠</td>
+					<td style="text-align: center">⚠</td>
+					<td style="text-align: center">⚠</td>
+			</tr>
+			<tr>
+					<td style="text-align: center"><strong>12.1</strong></td>
+					<td style="text-align: center">❌</td>
+					<td style="text-align: center">⚠</td>
+					<td style="text-align: center">💲</td>
+					<td style="text-align: center">💲</td>
+					<td style="text-align: center">⚠</td>
+					<td style="text-align: center">⚠</td>
+					<td style="text-align: center">💲</td>
+			</tr>
+	</tbody>
+</table>
+ <span style="font-size: 15px;">
+<table>
+	<thead>
+			<tr>
+					<th style="text-align: center">علامت</th>
+					<th>توضیحات</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td style="text-align: center">✅</td>
+					<td>سازگار است و پشتیبانی می‌شود.</td>
+			</tr>
+			<tr>
+					<td style="text-align: center">⚠</td>
+					<td>در گذشته پشتیبانی می‌شد، اما دوره‌ی پشتیبانی آن پایان یافته است.</td>
+			</tr>
+			<tr>
+					<td style="text-align: center">💲</td>
+					<td>نیاز به قرارداد پشتیبانی دارد.</td>
+			</tr>
+			<tr>
+					<td style="text-align: center">❌</td>
+					<td>پشتیبانی نشده است.</td>
+			</tr>
+	</tbody>
+</table>
+</span >
+<p>برای مشاهده این ماتریس می‌توانید به آدرس‌های زیر مراجعه کنید:</p>
+<ul>
+<li><a href="https://support.oracle.com/epmos/faces/DocumentDisplay?id=207303.1" 
+target="_blank" rel="noopener"> <i class="fa-solid fa-external-link fa-xs" style="color:rgb(37, 153, 182)"></i> Oracle - Doc ID 207303.1</a>
+
+
+: سند رسمی اوراکل که نیاز است حساب شما، اشتراک پشتیبانی داشته باشد.</li>
+<li><a href="https://oraclefact.wordpress.com/2018/04/05/client-server-interoperability-support-matrix-for-different-oracle-versions-doc-id-207303-1/" 
+target="_blank" rel="noopener"> <i class="fa-solid fa-external-link fa-xs" style="color:rgb(37, 153, 182)"></i> Oracle Fact</a>
+
+
+</li>
+<li><a href="https://ensyncsolutions.com/oracle-client-compatibility/" 
+target="_blank" rel="noopener"> <i class="fa-solid fa-external-link fa-xs" style="color:rgb(37, 153, 182)"></i> eNSYNC solutions</a>
+
+
+
+<img alt="eNSYNC solutions / Matrix" loading="lazy" src="/posts/db/%D8%A7%D8%AA%D8%B5%D8%A7%D9%84-sql-server-%D8%A8%D9%87-oracle-%D8%A8%D8%A7-odbc/images/Oracle%20Client%20Compatibility%20Matrix.png#center"></li>
+</ul>
+ 
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+<blockquote class="alert alert-note">
+
+   
+    <p class="alert-heading"> 
+      🔔
+      تغییر نام‌گذاری نسخه‌های اوراکل
+    </p>
+    
+    <p>اوراکل در سال 2018 با انتشار Oracle Database 18c، الگوی نام‌گذاری نسخه‌های خود را تغییر داد و شماره‌ی نسخه را با سال انتشار هماهنگ کرد.<br>
+همچنین نسخه‌ی 23c را ابتدا برای برخی سرویس‌های ابری (<strong>C</strong>loud) و محیط‌های توسعه منتشر کرد،
+اما در انتشار عمومی (General Availability)، نام این نسخه از 23c به 23ai تغییر کرد تا قابلیت‌های هوش مصنوعی آن برجسته شود.</p>
+  
+
+</blockquote>
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+<h3 id="بستههای-مورد-نیاز">بسته‌های مورد نیاز<a hidden class="anchor" aria-hidden="true" href="#بستههای-مورد-نیاز">#</a></h3>
+<p>در <a href="https://www.oracle.com/database/technologies/instant-client/winx64-64-downloads.html" 
+target="_blank" rel="noopener"> <i class="fa-solid fa-external-link fa-xs" style="color:rgb(37, 153, 182)"></i> این صفحه</a>
+
+
+
+دو فایل زیر را دانلود می‌کنیم.
+سایر بسته‌ها مانند SQL*Plus ،Tools و &hellip; متناسب با نیاز قابل دریافت هستند:</p>
+<ul>
+<li>Basic Package یا Basic Light Package</li>
+<li>ODBC Package
+<img alt="basic - odb" loading="lazy" src="/posts/db/%D8%A7%D8%AA%D8%B5%D8%A7%D9%84-sql-server-%D8%A8%D9%87-oracle-%D8%A8%D8%A7-odbc/images/instantclient-2.png#center"></li>
+</ul>
+<p><strong>پیش‌نیاز نصب در ویندوز:</strong>
+Microsoft Visual C++ Redistributable <br>
+<img alt="basic files" loading="lazy" src="/posts/db/%D8%A7%D8%AA%D8%B5%D8%A7%D9%84-sql-server-%D8%A8%D9%87-oracle-%D8%A8%D8%A7-odbc/images/instantclient-1.png#center">
+طبق توضیحات قسمت Details نیاز است که <code>Microsoft Visual C++ Redistributable</code> نصب شود.
+در نسخه‌های پایین‌تر این فایل با نام <code>Microsoft Visual Studio [version] Redistributabl</code>
+نوشته شده است.</p>
+<p><a href="https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-180" 
+target="_blank" rel="noopener"> <i class="fa-solid fa-external-link fa-xs" style="color:rgb(37, 153, 182)"></i> دانلود Microsoft Visual C++ Redistributable</a>
+
+
+</p>
+ 
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+<blockquote class="alert alert-note">
+
+  <p><span class="alert-icon">🔔</span> بخش‌هایی از Oracle Client با زبان‌های C و C++ نوشته شده‌اند.
+این برنامه‌ها برای اجرا به کتابخانه‌های Runtime نیاز دارند.
+بسته‌ی <strong>Microsoft Visual C++ Redistributable</strong> این کتابخانه‌ها را در ویندوز فراهم می‌کند.</p>
+
+
+</blockquote>
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+ 
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+<blockquote class="alert alert-note">
+
+  <p><span class="alert-icon">🔔</span> از Visual Studio 2017 تا 2026، مایکروسافت سازگاری دودویی (<a href="https://en.wikipedia.org/wiki/Binary-code_compatibility" 
+target="_blank" rel="noopener"> <i class="fa-solid fa-external-link fa-xs" style="color:rgb(37, 153, 182)"></i> Binary Compatibility</a>
+
+
+) میان این نسخه‌ها را حفظ کرده است.
+بنابراین Runtime این نسخه‌ها در خانواده‌ی مشترک <strong>Visual C++ v14</strong> قرار می‌گیرد
+و نسخه‌های جدیدتر Runtime می‌توانند برنامه‌های ساخته‌شده با نسخه‌های قدیمی‌تر را نیز اجرا کنند.</p>
+
+
+</blockquote>
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+<p><u><strong>تفاوت Basic و Basic Light</strong></u> <br></p>
+<ul>
+<li><strong>Basic</strong>: بسته‌ی کامل‌تر با تمام فایل‌های موردنیاز برای اجرای برنامه‌های OCI، OCCI و JDBC OCI.</li>
+<li><strong>Basic Light</strong>: نسخه‌ی کم‌حجم‌تر با پیام‌های خطای انگلیسی و پشتیبانی از Unicode، ASCII و Western European Character Setها.</li>
+</ul>
+<hr>
+<h2 id="نصب-و-پیکربندی">نصب و پیکربندی<a hidden class="anchor" aria-hidden="true" href="#نصب-و-پیکربندی">#</a></h2>
+<p>برای استفاده از Linked Server و اتصال SQL Server به Oracle،
+باید Oracle Instant Client روی سروری نصب شود که SQL Server روی آن اجرا می‌شود؛
+زیرا SQL Server برای برقراری این ارتباط از درایور ODBC نصب‌شده روی همان سرور استفاده می‌کند.</p>
+<p><u><strong>unzip فایل‌ها</strong></u> <br>
+در درایو C یک پوشه به نام Oracle ساخته و داخل آن این دو فایل رو unzip  می‌کنیم.
+به عنوان نمونه  برای نسخه 23.26 یک پوشه به نام <code>instantclient_23_26</code> ایجاد می‌کند.
+بنابراین اگر هر بسته‌ی دیگری از این نسخه را دریافت و در پوشه oracle آن را unzip کنید در پوشه‌ی <code>instantclient_23_26</code> ریخته خواهد شد.</p>
+<p><img alt="instance client - folder" loading="lazy" src="/posts/db/%D8%A7%D8%AA%D8%B5%D8%A7%D9%84-sql-server-%D8%A8%D9%87-oracle-%D8%A8%D8%A7-odbc/images/instantclient-3.png#center"></p>
+<p><u><strong>Environment Variables</strong></u> <br>
+در ویندوز وارد محیط Environment Variables می‌شویم و
+مسیر پوشه‌ی Oracle Instant Client را به متغیر محیطی <code>Path</code> اضافه کنید.
+در صورتی که چند نسخه از کتابخانه‌های Oracle روی سیستم نصب شده‌اند،
+مسیر نسخه‌ی موردنظر باید در ابتدای فهرست <code>Path</code> قرار گیرد تا هنگام اجرای برنامه‌ها، کتابخانه‌های همان نسخه انتخاب شوند.
+پس از اعمال تغییرات، ترمینال‌ها و برنامه‌های در حال اجرا را مجددا راه‌اندازی کنید تا از مقدار جدید <code>Path</code> استفاده کنند.</p>
+<p><img alt="instance client - folder" loading="lazy" src="/posts/db/%D8%A7%D8%AA%D8%B5%D8%A7%D9%84-sql-server-%D8%A8%D9%87-oracle-%D8%A8%D8%A7-odbc/images/Environment.png#center"></p>
+<p><u><strong>نصب ODBC</strong></u> <br>
+محیط cmd را با حالت Admin اجرا کرده و وارد پوشه <code>instantclient_23_26</code> می‌شویم.
+سپس فایل <code>odbc_install.exe</code> را اجرا می‌کنیم.</p>
+<p><img alt="odbc_install.exe" loading="lazy" src="/posts/db/%D8%A7%D8%AA%D8%B5%D8%A7%D9%84-sql-server-%D8%A8%D9%87-oracle-%D8%A8%D8%A7-odbc/images/cmd%20-%20odbc%20install.png#center"></p>
+<h2 id="تنظیمات-odbc-در-ویندوز">تنظیمات ODBC در ویندوز<a hidden class="anchor" aria-hidden="true" href="#تنظیمات-odbc-در-ویندوز">#</a></h2>
+<p>برنامه ODBC Data Source را اجرا می‌کنیم و به زبانه‌ی System DSN می‌رویم.
+در اینجا یک <sup id="fnref:1"><a href="#fn:1" class="footnote-ref" role="doc-noteref">1</a></sup>DSN  جدید براساس درایور  Oracle in instantclient 23_26 تعریف می‌کنیم.</p>
+<p><img alt="ODBC Data Source Administrator" loading="lazy" src="/posts/db/%D8%A7%D8%AA%D8%B5%D8%A7%D9%84-sql-server-%D8%A8%D9%87-oracle-%D8%A8%D8%A7-odbc/images/odbc%20data%20source-dsn.png#center"></p>
+<p>در پنجره‌ی Configuration درایور ODBC، پارامترهای زیر تنظیم می‌شوند:</p>
+<ul>
+<li>
+<p><strong>Data Source Name:</strong> نامی دلخواه برای شناسایی این اتصال.</p>
+</li>
+<li>
+<p><strong>TNS Service Name:</strong>
+برای مشخص‌کردن مقصد اتصال به Oracle Database دو روش وجود دارد:</p>
+<p>1- <strong>استفاده از TNS Alias:</strong>
+در این روش، نامی که در فایل <code>tnsnames.ora</code> تعریف شده است، وارد می‌شود. مشخصات سرور، پورت و سرویس پایگاه‌داده در این فایل نگهداری می‌شوند.</p>
+<p>2- <strong>استفاده از Easy Connect:</strong>
+در این روش، مشخصات اتصال مستقیم و بدون نیاز به تعریف TNS Alias وارد می‌شوند.
+من از این روش استفاده کردم که ساختار آن بدین شکل است:</p>
+<pre tabindex="0"><code>//Host:Port/Service_Name
+</code></pre></li>
+<li>
+<p><strong>User ID:</strong> نام کاربری اتصال به پایگاه‌داده که وارد کردن آن الزامی نیست.
+در صورت استفاده، هنگام اجرای گزینه‌ی Test Connection برای احراز هویت استفاده خواهد شد؛
+اما در اتصال از طریق Linked Server، اطلاعات ورود بر اساس تنظیمات امنیتی خود Linked Server تعیین می‌شود.</p>
+</li>
+</ul>
+<p>برای نمونه در تصویر زیر یک data source به نام lnk_apex، برای اتصال به PDB ای با نام <strong>apex</strong> پیکربندی شده است.</p>
+<p><img alt="ODBC Data Source - configuration" loading="lazy" src="/posts/db/%D8%A7%D8%AA%D8%B5%D8%A7%D9%84-sql-server-%D8%A8%D9%87-oracle-%D8%A8%D8%A7-odbc/images/odbc%20driver%20configuration.png#center"></p>
+<p>برای نمایش صحیح داده‌های متنی Unicode، در همان پنجره وارد زبانه‌ی <strong>Workarounds</strong> می‌شویم و گزینه‌ی <code>Force SQL_WCHAR Support</code> را فعال می‌کنیم.
+در غیر این صورت، ممکن است داده‌های متنی حاوی کاراکترهای Unicode، از جمله حروف فارسی، به‌صورت علامت سوال (?) نمایش داده شوند.</p>
+<p><img alt="ODBC Data Source - SQL_WCHAR" loading="lazy" src="/posts/db/%D8%A7%D8%AA%D8%B5%D8%A7%D9%84-sql-server-%D8%A8%D9%87-oracle-%D8%A8%D8%A7-odbc/images/odbc%20driver%20configuration-sql%20wchar.png#center"></p>
+<h2 id="ایجاد-linked-server">ایجاد Linked Server<a hidden class="anchor" aria-hidden="true" href="#ایجاد-linked-server">#</a></h2>
+<p>در SQL Server Management Studio
+برای مشاهده‌ی لینک‌های ساخته شده یا ساخت آن‌ها از طریق رابط گرافیکی به مسیر زیر می‌رویم:</p>
+
+
+
+
+
+
+<div dir="ltr">
+  
+    Server Name | Server Objects | Linked Servers
+  
+</div>
+
+<p>برای استفاده از رابط گرافیکی بر روی Linked Servers کلیک راست کرده و گزینه‌ی new  را انتخاب می‌کنیم.
+<img alt="Linked Servers" loading="lazy" src="/posts/db/%D8%A7%D8%AA%D8%B5%D8%A7%D9%84-sql-server-%D8%A8%D9%87-oracle-%D8%A8%D8%A7-odbc/images/linked%20servers.png#center"></p>
+<p>با استفاده از اسکریپت، ابتدا لینک مورد نظر را ایجاد می‌کنیم:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#66d9ef">EXEC</span> master.dbo.sp_addlinkedserver
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">@</span>server     <span style="color:#f92672">=</span> <span style="color:#e6db74">&#39;Oracle_APEX&#39;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">@</span>srvproduct <span style="color:#f92672">=</span> <span style="color:#e6db74">&#39;&#39;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">@</span>provider   <span style="color:#f92672">=</span> <span style="color:#e6db74">&#39;MSDASQL&#39;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">@</span>datasrc    <span style="color:#f92672">=</span> <span style="color:#e6db74">&#39;lnk_apex&#39;</span>;
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">GO</span>
+</span></span></code></pre></div><ul>
+<li><strong>server</strong>: نام Linked Server</li>
+<li><strong>provider</strong>: مقدار آن را MSDASQL می‌نویسیم که همان Provider مربوط به Microsoft OLE DB Provider for ODBC Drivers است.</li>
+<li><strong>datasrc</strong>: نام System DSN تعریف شده در ODBC؛ در این مثال lnk_apex است.</li>
+</ul>
+<p>سپس تنظیمات احراز هویت Linked Server را مشخص می‌کنیم:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#66d9ef">EXEC</span> master.dbo.sp_addlinkedsrvlogin
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">@</span>rmtsrvname  <span style="color:#f92672">=</span> <span style="color:#e6db74">&#39;Oracle_APEX&#39;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">@</span>useself     <span style="color:#f92672">=</span> <span style="color:#e6db74">&#39;False&#39;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">@</span>locallogin  <span style="color:#f92672">=</span> <span style="color:#66d9ef">NULL</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">@</span>rmtuser     <span style="color:#f92672">=</span> <span style="color:#e6db74">&#39;[my user]&#39;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">@</span>rmtpassword <span style="color:#f92672">=</span> <span style="color:#e6db74">&#39;[my password]&#39;</span>;
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">GO</span>
+</span></span></code></pre></div><ul>
+<li><strong>rmtsrvname</strong>: نام Linked Server که در مرحله‌ی قبل ایجاد کردیم.</li>
+<li><strong>useself</strong>: با مقدار False مشخص می‌کنیم که از اعتبارنامه‌ی حساب کاربر SQL Server استفاده نشود و اتصال با حساب تعریف‌شده در ادامه انجام شود.</li>
+<li><strong>locallogin</strong>: با مقدار NULL این تنظیمات برای تمام کاربران محلی SQL Server اعمال می‌شود.</li>
+<li><strong>rmtuser</strong>: نام کاربری اتصال به Oracle.</li>
+<li><strong>rmtpassword</strong>: رمز عبور حساب Oracle.</li>
+</ul>
+ 
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+<blockquote class="alert alert-warning">
+
+  <p><span class="alert-icon">⚠️</span> با این تنظیمات، تمام کاربران SQL Server از یک حساب مشترک برای اتصال به Oracle استفاده می‌کنند
+و Oracle هویت کاربران SQL Server را از یکدیگر تفکیک نمی‌کند.</p>
+
+</blockquote>
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+<p>و برای بررسی اتصال، اسکریپت زیر:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#66d9ef">EXEC</span> master.dbo.sp_testlinkedserver
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">@</span>servername <span style="color:#f92672">=</span> N<span style="color:#e6db74">&#39;Oracle_APEX&#39;</span>;
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">GO</span>
+</span></span></code></pre></div><p>خروجی مانند تصاویر زیر خواهد بود:</p>
+<figure class="align-center ">
+    <img loading="lazy" src="images/linked%20Server1.png#center"
+         alt="Linked Servers - Properties - General"/> <figcaption>
+            <p>Linked Server Properties | General</p>
+        </figcaption>
+</figure>
+
+<figure class="align-center ">
+    <img loading="lazy" src="images/linked%20server2.png#center"
+         alt="Linked Server Properties | Security"/> <figcaption>
+            <p>Linked Server Properties | Security</p>
+        </figcaption>
+</figure>
+
+ 
+
+
+
+
+
+
+
+
+
+
+  
+
+
+
+<blockquote class="alert alert-note">
+
+  <p><span class="alert-icon">🔔</span> در صورتی که بخواهیم برای هر Local Server Login حساب کاربری جداگانه‌ای در Remote Server تعریف کنیم،
+باید از گزینه‌ی <code>Local server login to remote server login mapping</code> استفاده کنیم.</p>
+
+
+</blockquote>
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+<h2 id="استفاده-از-linked-server">استفاده از Linked Server<a hidden class="anchor" aria-hidden="true" href="#استفاده-از-linked-server">#</a></h2>
+<p>پس از ایجاد Linked Server، می‌توان با استفاده از روش‌هایی مانند <a href="https://learn.microsoft.com/en-us/sql/t-sql/functions/openquery-transact-sql" 
+target="_blank" rel="noopener"> <i class="fa-solid fa-external-link fa-xs" style="color:rgb(37, 153, 182)"></i> OPENQUERY</a>
+
+
+ و
+<a href="https://learn.microsoft.com/en-us/sql/t-sql/language-elements/execute-transact-sql" 
+target="_blank" rel="noopener"> <i class="fa-solid fa-external-link fa-xs" style="color:rgb(37, 153, 182)"></i> EXECUTE AT</a>
+
+
+ پرس‌وجوها و دستورات SQL را در سرور راه دور اجرا کرد.</p>
+<p>با استفاده از OPENQUERY:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#75715e">-- syntax: OPENQUERY ( linked_server ,&#39;query&#39; )
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">SELECT</span> <span style="color:#f92672">*</span>
+</span></span><span style="display:flex;"><span><span style="color:#66d9ef">FROM</span> OPENQUERY(Oracle_APEX, <span style="color:#e6db74">&#39;SELECT sysdate from dual&#39;</span>);
+</span></span></code></pre></div><p>برای استفاده از <strong>exec at</strong> باید گزینه‌ی RPC OUT در تنظیمات Linked Server قسمت Server Options فعال باشد.</p>
+<figure class="align-center ">
+    <img loading="lazy" src="images/linked%20server3.png#center"
+         alt="Linked Server Properties | Server Options"/> <figcaption>
+            <p>Linked Server Properties | Server Options</p>
+        </figcaption>
+</figure>
+
+<p>یا با استفاده از اسکریپت:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#66d9ef">EXEC</span> master.dbo.sp_serveroption
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">@</span>server   <span style="color:#f92672">=</span> <span style="color:#e6db74">&#39;Oracle_APEX&#39;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">@</span>optname  <span style="color:#f92672">=</span> <span style="color:#e6db74">&#39;rpc out&#39;</span>,
+</span></span><span style="display:flex;"><span>    <span style="color:#f92672">@</span>optvalue <span style="color:#f92672">=</span> <span style="color:#e6db74">&#39;true&#39;</span>; 
+</span></span></code></pre></div><p>نمونه‌ی اجرای پرس‌وجو با EXECUTE AT:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-sql" data-lang="sql"><span style="display:flex;"><span><span style="color:#75715e">-- syntax: execute/exec (&#39;statement&#39;) AT [linkedserver];
+</span></span></span><span style="display:flex;"><span><span style="color:#66d9ef">EXECUTE</span> (<span style="color:#e6db74">&#39;SELECT sysdate from dual&#39;</span>) <span style="color:#66d9ef">at</span> [Oracle_APEX];
+</span></span></code></pre></div><p>در نهایت، ارتباط SQL Server با Oracle از طریق ODBC و Linked Server به شکل زیر برقرار می‌شود:
+<img alt="structure" loading="lazy" src="/posts/db/%D8%A7%D8%AA%D8%B5%D8%A7%D9%84-sql-server-%D8%A8%D9%87-oracle-%D8%A8%D8%A7-odbc/images/sql%20server%20to%20oracle.png#center"></p>
+<div class="footnotes" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn:1">
+<p>Data Source Name&#160;<a href="#fnref:1" class="footnote-backref" role="doc-backlink">&#x21a9;&#xfe0e;</a></p>
+</li>
+</ol>
+</div>
+
+
+  </div>
+
+  
+
+
+  <footer class="post-footer">
+    <ul class="post-tags">
+      <li><a href="https://hr-abedini.github.io/tags/database/">Database</a></li>
+      <li><a href="https://hr-abedini.github.io/tags/db/">DB</a></li>
+      <li><a href="https://hr-abedini.github.io/tags/sql-server/">SQL Server</a></li>
+      <li><a href="https://hr-abedini.github.io/tags/oracle/">Oracle</a></li>
+    </ul>
+<nav class="paginav">
+  <a class="next" href="https://hr-abedini.github.io/posts/db/%D8%A2%D8%B4%D9%86%D8%A7%DB%8C%DB%8C-%D8%A8%D8%A7-odbc/">
+    <span class="title">صفحه بعدی »</span>
+    <br>
+    <span>آشنایی با ODBC</span>
+  </a>
+</nav>
+
+
+<ul class="share-buttons">
+    <li>
+        <a target="_blank" rel="noopener noreferrer" aria-label="share اتصال SQL Server به Oracle با ODBC on x"
+            href="https://x.com/intent/tweet/?text=%d8%a7%d8%aa%d8%b5%d8%a7%d9%84%20SQL%20Server%20%d8%a8%d9%87%20Oracle%20%d8%a8%d8%a7%20ODBC&amp;url=https%3a%2f%2fhr-abedini.github.io%2fposts%2fdb%2f%25D8%25A7%25D8%25AA%25D8%25B5%25D8%25A7%25D9%2584-sql-server-%25D8%25A8%25D9%2587-oracle-%25D8%25A8%25D8%25A7-odbc%2f&amp;hashtags=Database%2cDB%2cSQLServer%2cOracle">
+            <svg version="1.1" viewBox="0 0 512 512" xml:space="preserve" height="30px" width="30px" fill="currentColor">
+                <path
+                    d="M512 62.554 L 512 449.446 C 512 483.97 483.97 512 449.446 512 L 62.554 512 C 28.03 512 0 483.97 0 449.446 L 0 62.554 C 0 28.03 28.029 0 62.554 0 L 449.446 0 C 483.971 0 512 28.03 512 62.554 Z M 269.951 190.75 L 182.567 75.216 L 56 75.216 L 207.216 272.95 L 63.9 436.783 L 125.266 436.783 L 235.9 310.383 L 332.567 436.783 L 456 436.783 L 298.367 228.367 L 432.367 75.216 L 371.033 75.216 Z M 127.633 110 L 164.101 110 L 383.481 400.065 L 349.5 400.065 Z" />
+            </svg>
+        </a>
+    </li>
+    <li>
+        <a target="_blank" rel="noopener noreferrer" aria-label="share اتصال SQL Server به Oracle با ODBC on linkedin"
+            href="https://www.linkedin.com/shareArticle?mini=true&amp;url=https%3a%2f%2fhr-abedini.github.io%2fposts%2fdb%2f%25D8%25A7%25D8%25AA%25D8%25B5%25D8%25A7%25D9%2584-sql-server-%25D8%25A8%25D9%2587-oracle-%25D8%25A8%25D8%25A7-odbc%2f&amp;title=%d8%a7%d8%aa%d8%b5%d8%a7%d9%84%20SQL%20Server%20%d8%a8%d9%87%20Oracle%20%d8%a8%d8%a7%20ODBC&amp;summary=%d8%a7%d8%aa%d8%b5%d8%a7%d9%84%20SQL%20Server%20%d8%a8%d9%87%20Oracle%20%d8%a8%d8%a7%20ODBC&amp;source=https%3a%2f%2fhr-abedini.github.io%2fposts%2fdb%2f%25D8%25A7%25D8%25AA%25D8%25B5%25D8%25A7%25D9%2584-sql-server-%25D8%25A8%25D9%2587-oracle-%25D8%25A8%25D8%25A7-odbc%2f">
+            <svg version="1.1" viewBox="0 0 512 512" xml:space="preserve" height="30px" width="30px" fill="currentColor">
+                <path
+                    d="M449.446,0c34.525,0 62.554,28.03 62.554,62.554l0,386.892c0,34.524 -28.03,62.554 -62.554,62.554l-386.892,0c-34.524,0 -62.554,-28.03 -62.554,-62.554l0,-386.892c0,-34.524 28.029,-62.554 62.554,-62.554l386.892,0Zm-288.985,423.278l0,-225.717l-75.04,0l0,225.717l75.04,0Zm270.539,0l0,-129.439c0,-69.333 -37.018,-101.586 -86.381,-101.586c-39.804,0 -57.634,21.891 -67.617,37.266l0,-31.958l-75.021,0c0.995,21.181 0,225.717 0,225.717l75.02,0l0,-126.056c0,-6.748 0.486,-13.492 2.474,-18.315c5.414,-13.475 17.767,-27.434 38.494,-27.434c27.135,0 38.007,20.707 38.007,51.037l0,120.768l75.024,0Zm-307.552,-334.556c-25.674,0 -42.448,16.879 -42.448,39.002c0,21.658 16.264,39.002 41.455,39.002l0.484,0c26.165,0 42.452,-17.344 42.452,-39.002c-0.485,-22.092 -16.241,-38.954 -41.943,-39.002Z" />
+            </svg>
+        </a>
+    </li>
+    <li>
+        <a target="_blank" rel="noopener noreferrer" aria-label="share اتصال SQL Server به Oracle با ODBC on facebook"
+            href="https://facebook.com/sharer/sharer.php?u=https%3a%2f%2fhr-abedini.github.io%2fposts%2fdb%2f%25D8%25A7%25D8%25AA%25D8%25B5%25D8%25A7%25D9%2584-sql-server-%25D8%25A8%25D9%2587-oracle-%25D8%25A8%25D8%25A7-odbc%2f">
+            <svg version="1.1" viewBox="0 0 512 512" xml:space="preserve" height="30px" width="30px" fill="currentColor">
+                <path
+                    d="M449.446,0c34.525,0 62.554,28.03 62.554,62.554l0,386.892c0,34.524 -28.03,62.554 -62.554,62.554l-106.468,0l0,-192.915l66.6,0l12.672,-82.621l-79.272,0l0,-53.617c0,-22.603 11.073,-44.636 46.58,-44.636l36.042,0l0,-70.34c0,0 -32.71,-5.582 -63.982,-5.582c-65.288,0 -107.96,39.569 -107.96,111.204l0,62.971l-72.573,0l0,82.621l72.573,0l0,192.915l-191.104,0c-34.524,0 -62.554,-28.03 -62.554,-62.554l0,-386.892c0,-34.524 28.029,-62.554 62.554,-62.554l386.892,0Z" />
+            </svg>
+        </a>
+    </li>
+    <li>
+        <a target="_blank" rel="noopener noreferrer" aria-label="share اتصال SQL Server به Oracle با ODBC on whatsapp"
+            href="https://api.whatsapp.com/send?text=%d8%a7%d8%aa%d8%b5%d8%a7%d9%84%20SQL%20Server%20%d8%a8%d9%87%20Oracle%20%d8%a8%d8%a7%20ODBC%20-%20https%3a%2f%2fhr-abedini.github.io%2fposts%2fdb%2f%25D8%25A7%25D8%25AA%25D8%25B5%25D8%25A7%25D9%2584-sql-server-%25D8%25A8%25D9%2587-oracle-%25D8%25A8%25D8%25A7-odbc%2f">
+            <svg version="1.1" viewBox="0 0 512 512" xml:space="preserve" height="30px" width="30px" fill="currentColor">
+                <path
+                    d="M449.446,0c34.525,0 62.554,28.03 62.554,62.554l0,386.892c0,34.524 -28.03,62.554 -62.554,62.554l-386.892,0c-34.524,0 -62.554,-28.03 -62.554,-62.554l0,-386.892c0,-34.524 28.029,-62.554 62.554,-62.554l386.892,0Zm-58.673,127.703c-33.842,-33.881 -78.847,-52.548 -126.798,-52.568c-98.799,0 -179.21,80.405 -179.249,179.234c-0.013,31.593 8.241,62.428 23.927,89.612l-25.429,92.884l95.021,-24.925c26.181,14.28 55.659,21.807 85.658,21.816l0.074,0c98.789,0 179.206,-80.413 179.247,-179.243c0.018,-47.895 -18.61,-92.93 -52.451,-126.81Zm-126.797,275.782l-0.06,0c-26.734,-0.01 -52.954,-7.193 -75.828,-20.767l-5.441,-3.229l-56.386,14.792l15.05,-54.977l-3.542,-5.637c-14.913,-23.72 -22.791,-51.136 -22.779,-79.287c0.033,-82.142 66.867,-148.971 149.046,-148.971c39.793,0.014 77.199,15.531 105.329,43.692c28.128,28.16 43.609,65.592 43.594,105.4c-0.034,82.149 -66.866,148.983 -148.983,148.984Zm81.721,-111.581c-4.479,-2.242 -26.499,-13.075 -30.604,-14.571c-4.105,-1.495 -7.091,-2.241 -10.077,2.241c-2.986,4.483 -11.569,14.572 -14.182,17.562c-2.612,2.988 -5.225,3.364 -9.703,1.12c-4.479,-2.241 -18.91,-6.97 -36.017,-22.23c-13.314,-11.876 -22.304,-26.542 -24.916,-31.026c-2.612,-4.484 -0.279,-6.908 1.963,-9.14c2.016,-2.007 4.48,-5.232 6.719,-7.847c2.24,-2.615 2.986,-4.484 4.479,-7.472c1.493,-2.99 0.747,-5.604 -0.374,-7.846c-1.119,-2.241 -10.077,-24.288 -13.809,-33.256c-3.635,-8.733 -7.327,-7.55 -10.077,-7.688c-2.609,-0.13 -5.598,-0.158 -8.583,-0.158c-2.986,0 -7.839,1.121 -11.944,5.604c-4.105,4.484 -15.675,15.32 -15.675,37.364c0,22.046 16.048,43.342 18.287,46.332c2.24,2.99 31.582,48.227 76.511,67.627c10.685,4.615 19.028,7.371 25.533,9.434c10.728,3.41 20.492,2.929 28.209,1.775c8.605,-1.285 26.499,-10.833 30.231,-21.295c3.732,-10.464 3.732,-19.431 2.612,-21.298c-1.119,-1.869 -4.105,-2.99 -8.583,-5.232Z" />
+            </svg>
+        </a>
+    </li>
+    <li>
+        <a target="_blank" rel="noopener noreferrer" aria-label="share اتصال SQL Server به Oracle با ODBC on telegram"
+            href="https://telegram.me/share/url?text=%d8%a7%d8%aa%d8%b5%d8%a7%d9%84%20SQL%20Server%20%d8%a8%d9%87%20Oracle%20%d8%a8%d8%a7%20ODBC&amp;url=https%3a%2f%2fhr-abedini.github.io%2fposts%2fdb%2f%25D8%25A7%25D8%25AA%25D8%25B5%25D8%25A7%25D9%2584-sql-server-%25D8%25A8%25D9%2587-oracle-%25D8%25A8%25D8%25A7-odbc%2f">
+            <svg version="1.1" xml:space="preserve" viewBox="2 2 28 28" height="30px" width="30px" fill="currentColor">
+                <path
+                    d="M26.49,29.86H5.5a3.37,3.37,0,0,1-2.47-1,3.35,3.35,0,0,1-1-2.47V5.48A3.36,3.36,0,0,1,3,3,3.37,3.37,0,0,1,5.5,2h21A3.38,3.38,0,0,1,29,3a3.36,3.36,0,0,1,1,2.46V26.37a3.35,3.35,0,0,1-1,2.47A3.38,3.38,0,0,1,26.49,29.86Zm-5.38-6.71a.79.79,0,0,0,.85-.66L24.73,9.24a.55.55,0,0,0-.18-.46.62.62,0,0,0-.41-.17q-.08,0-16.53,6.11a.59.59,0,0,0-.41.59.57.57,0,0,0,.43.52l4,1.24,1.61,4.83a.62.62,0,0,0,.63.43.56.56,0,0,0,.4-.17L16.54,20l4.09,3A.9.9,0,0,0,21.11,23.15ZM13.8,20.71l-1.21-4q8.72-5.55,8.78-5.55c.15,0,.23,0,.23.16a.18.18,0,0,1,0,.06s-2.51,2.3-7.52,6.8Z" />
+            </svg>
+        </a>
+    </li>
+</ul>
+
+  </footer>
+
+        
+
+
+<section class="related-posts">
+    <h3>نوشته‌های مرتبط</h3>
+    <ul>
+    
+        
+    
+        
+        
+         <li><a href="https://hr-abedini.github.io/posts/db/%D8%A2%D8%B4%D9%86%D8%A7%DB%8C%DB%8C-%D8%A8%D8%A7-odbc/">آشنایی با ODBC</a> </li>
+        
+    
+        
+        
+         <li><a href="https://hr-abedini.github.io/posts/sqlserver/%D8%AA%D8%A8%D8%AF%DB%8C%D9%84-%D8%B9%D8%AF%D8%AF-%D8%A8%D9%87-%D8%AD%D8%B1%D9%88%D9%81-%D8%AF%D8%B1-sql-server/">تبدیل عدد به حروف فارسی در SQL Server</a> </li>
+        
+    
+        
+        
+         <li><a href="https://hr-abedini.github.io/posts/db/%D8%A7%D9%86%D9%88%D8%A7%D8%B9-%DA%A9%D9%84%DB%8C%D8%AF%D9%87%D8%A7-%D8%AF%D8%B1-%D9%BE%D8%A7%DB%8C%DA%AF%D8%A7%D9%87-%D8%AF%D8%A7%D8%AF%D9%87/">انواع کلیدها در پایگاه‌داده</a> </li>
+        
+    
+        
+        
+         <li><a href="https://hr-abedini.github.io/posts/db/%DA%86%D8%B1%D8%A7-%D8%AF%D8%B1-%D8%AF%DB%8C%D8%AA%D8%A7%D8%A8%DB%8C%D8%B3-null-null-%D9%86%DB%8C%D8%B3%D8%AA/">چرا در دیتابیس null = null نیست؟</a> </li>
+        
+    
+    </ul>
+</section>
+
+</article>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="https://hr-abedini.github.io/">حمیدرضا عابدینی</a></span> · 
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a><script src="/js/jdate.js"></script>
+<script data-goatcounter="https://hr-abedini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+
+
+<script>
+    let menu = document.getElementById('menu')
+    if (menu) {
+        menu.scrollLeft = localStorage.getItem("menu-scroll-position");
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    window.onscroll = function () {
+        if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            mybutton.style.visibility = "visible";
+            mybutton.style.opacity = "1";
+        } else {
+            mybutton.style.visibility = "hidden";
+            mybutton.style.opacity = "0";
+        }
+    };
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        if (document.body.className.includes("dark")) {
+            document.body.classList.remove('dark');
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            document.body.classList.add('dark');
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+<script>
+    document.querySelectorAll('pre > code').forEach((codeblock) => {
+        const container = codeblock.parentNode.parentNode;
+
+        const copybutton = document.createElement('button');
+        copybutton.classList.add('copy-code');
+        copybutton.innerHTML = 'کپی';
+
+        function copyingDone() {
+            copybutton.innerHTML = 'کپی شد!';
+            setTimeout(() => {
+                copybutton.innerHTML = 'کپی';
+            }, 2000);
+        }
+
+        copybutton.addEventListener('click', (cb) => {
+            if ('clipboard' in navigator) {
+                navigator.clipboard.writeText(codeblock.textContent);
+                copyingDone();
+                return;
+            }
+
+            const range = document.createRange();
+            range.selectNodeContents(codeblock);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            try {
+                document.execCommand('copy');
+                copyingDone();
+            } catch (e) { };
+            selection.removeRange(range);
+        });
+
+        if (container.classList.contains("highlight")) {
+            container.appendChild(copybutton);
+        } else if (container.parentNode.firstChild == container) {
+            
+        } else if (codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.nodeName == "TABLE") {
+            
+            codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.appendChild(copybutton);
+        } else {
+            
+            codeblock.parentNode.appendChild(copybutton);
+        }
+    });
+</script>
+</body>
+
+</html>

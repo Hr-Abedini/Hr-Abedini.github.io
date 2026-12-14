@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Oracle on حمیدرضا عابدینی</title>
+    <link>https://hr-abedini.github.io/categories/oracle/</link>
+    <description>Recent content in Oracle on حمیدرضا عابدینی</description>
+    <generator>Hugo -- 0.168.0</generator>
+    <language>fa-IR</language>
+    <lastBuildDate>Mon, 14 Dec 2026 07:57:46 +0330</lastBuildDate>
+    <atom:link href="https://hr-abedini.github.io/categories/oracle/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>اتصال SQL Server به Oracle با ODBC</title>
+      <link>https://hr-abedini.github.io/posts/db/%D8%A7%D8%AA%D8%B5%D8%A7%D9%84-sql-server-%D8%A8%D9%87-oracle-%D8%A8%D8%A7-odbc/</link>
+      <pubDate>Mon, 14 Dec 2026 07:57:46 +0330</pubDate>
+      <guid>https://hr-abedini.github.io/posts/db/%D8%A7%D8%AA%D8%B5%D8%A7%D9%84-sql-server-%D8%A8%D9%87-oracle-%D8%A8%D8%A7-odbc/</guid>
+      <description>اتصال SQL Server به Oracle  با استفاده از ODBC و Linked Server برای ویندوز</description>
+    </item>
+  </channel>
+</rss>
